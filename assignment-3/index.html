@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aleen – Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script defer src="js/script.js"></script>
+</head>
+
+<body>
+
+<!-- Site Header & Navigation -->
+<header class="site-header">
+    <div class="container nav">
+        <a href="#top" class="brand">
+            <img src="assets/profile.svg" alt="" width="32" height="32">
+            <span>Aleen</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#live-data">Live Data</a>
+            <a href="#contact">Contact</a>
+
+            <button id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Toggle theme">
+                <span class="toggle-icon" aria-hidden="true">🌙</span>
+            </button>
+        </nav>
+    </div>
+</header>
+
+<!-- Main content wrapper -->
+<main id="top">
+
+    <!-- Intro -->
+    <section class="intro">
+        <div class="container intro-grid">
+            <div class="intro-copy">
+                <p id="greeting" class="eyebrow">Hello!</p>
+                <h1 class="headline">Learning, building, and growing through every project</h1>
+                <p class="tagline">A light simple personal portfolio</p>
+                <div class="intro-ctas">
+                    <a class="btn primary" href="#projects">See Projects</a>
+                    <a class="btn ghost" href="#contact">Contact Me</a>
+                </div>
+            </div>
+
+            <div class="intro-media">
+                <img src="assets/IMG_6583.jpg" alt="KFUPM picture" loading="lazy" />
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container two-col">
+            <div class="col">
+                <img class="profile" src="assets/IMG_0482.jpg" alt="Profile photo" loading="lazy" />
+            </div>
+
+            <div class="col">
+                <h2>About Me</h2>
+                <p>
+                    I'm Aleen Alghamdi, a Computer Science major in my junior year at KFUPM, with a hands-on mindset
+                    at the intersection of software and hardware. I enjoy turning ideas into working systems and creating
+                    things people actually use. I also love graphic design—it's my favorite dual thing: creativity and relief
+                </p>
+                <p>
+                    <em>"Clear goals, clean outputs."</em>
+                </p>
+                <ul class="chips">
+                    <li>Figma</li>
+                    <li>Hardware/Low-level</li>
+                    <li>Python</li>
+                    <li>Data Science</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section alt">
+        <div class="container">
+            <div class="section-head">
+                <h2>Projects</h2>
+                <p class="section-desc">A couple of examples of my projects - filter and sort to explore</p>
+            </div>
+
+            <div class="grid projects">
+                <!-- Project 1 -->
+                <div class="card">
+                    <img src="assets/FCC_Visual_Identity.jpg" alt="Project 1 preview - FCC_Visual_Identity" width="640" height="360" loading="lazy">
+                    <div class="card-body">
+                        <h3>Graphic Design - FCC Visual Identity</h3>
+                        <p>The Visual Identity for the Female Computer Club defines a cohesive brand across digital and print.
+                            It includes a modular logo suite, color palette, typography, icon set, and layout grid, and bilingual
+                            (Arabic/English) brand guidelines</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="card">
+                    <img src="assets/ICS108_Project.jpg" alt="Project 2 preview - ICS108_Project" width="640" height="360" loading="lazy">
+                    <div class="card-body">
+                        <h3>ICS108 - Building an Event Management System using JavaFX</h3>
+                        <p>The JavaFX Event Management System is designed to facilitate the organization and booking of various
+                            types of events. It enables users to view events, book tickets, and for administrators to manage event
+                            details efficiently</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="card">
+                    <img src="assets/ICS202_Project.jpg" alt="Project 3 preview - ICS202_Project" width="640" height="360" loading="lazy">
+                    <div class="card-body">
+                        <h3>ICS202 - Treasure Quest Program</h3>
+                        <p>The Pathfinding System is designed to compute the safest, shortest route across a 2D grid with walls,
+                            hazards, a Start (S), and an Exit (E). It enables users to load scenarios, simulate hazard spread, and
+                            return the minimal safe steps</p>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="card">
+                    <img src="assets/COE301_Project.jpg" alt="Project 4 preview - COE301_Project" width="640" height="360" loading="lazy">
+                    <div class="card-body">
+                        <h3>Design & Simulation of a 16-Bit Pipelined CPU</h3>
+                        <p>The 16-bit Pipelined RISC Processor is designed to implement and evaluate a compact 16-bit CPU in
+                            Logisim-evolution. It enables loading and running test programs on a pipelined datapath.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty state for projects -->
+            <div id="projectsEmptyState" class="empty-state" style="display: none;">
+                <div class="icon">🔍</div>
+                <h3>No projects found</h3>
+                <p>Try selecting a different filter or check back later for new projects.</p>
+                <button class="btn ghost" onclick="filterProjects('all')">Show All Projects</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Live Data Section (API Integration) -->
+    <section id="live-data" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>Live Data</h2>
+                <p class="section-desc">Real-time information powered by external APIs</p>
+            </div>
+
+            <div class="api-grid">
+                <!-- Weather Widget -->
+                <div class="api-section">
+                    <h3>🌤️ Current Weather</h3>
+                    <div id="weatherWidget" class="api-container">
+                        <div class="loading-spinner">
+                            <div class="spinner"></div> Loading...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quote Widget -->
+                <div class="api-section">
+                    <div class="api-section-header">
+                        <h3>💭 Daily Inspiration</h3>
+                        <button class="btn small ghost refresh-btn" onclick="fetchQuote()" title="Get new quote">
+                            🔄 New Quote
+                        </button>
+                    </div>
+                    <div id="quoteWidget" class="api-container">
+                        <div class="loading-spinner">
+                            <div class="spinner"></div> Loading...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unsplash Image Widget -->
+                <div class="api-section">
+                    <h3>🖼️ Random Inspiration</h3>
+                    <div id="unsplashWidget" class="api-container">
+                        <div class="loading-spinner">
+                            <div class="spinner"></div> Loading...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GitHub Repositories -->
+                <div id="apiSection" class="api-section full-width">
+                    <h3>📚 Recent GitHub Repositories</h3>
+                    <div id="githubRepos" class="api-container repos-grid">
+                        <div class="loading-spinner">
+                            <div class="spinner"></div> Loading repositories...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section alt">
+        <div class="container">
+            <div class="section-head">
+                <h2>Skills</h2>
+                <p class="section-desc">What I'm Good At</p>
+            </div>
+
+            <div class="grid skills">
+                <div class="pill">Graphic Design</div>
+                <div class="pill">Python</div>
+                <div class="pill">Java</div>
+                <div class="pill">Verilog & Xilinx ISE</div>
+                <div class="pill">MIPS Assembly</div>
+                <div class="pill">Figma</div>
+                <div class="pill">Problem Solving</div>
+                <div class="pill">Detail-oriented</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>Contact</h2>
+                <p class="section-desc">Send a quick note 😊</p>
+            </div>
+
+            <form id="contactForm" class="form" novalidate>
+                <div class="form-row">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" placeholder="Your name" required />
+                    <small class="error" id="nameError"></small>
+                </div>
+
+                <div class="form-row">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="you@example.com" required />
+                    <small class="error" id="emailError"></small>
+                </div>
+
+                <div class="form-row">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" placeholder="Write your message..." required></textarea>
+                    <div class="meta">
+                        <small><span id="charCount">0</span>/500</small>
+                        <small class="error" id="messageError"></small>
+                    </div>
+                </div>
+
+                <button class="btn primary" type="submit">Send Message</button>
+                <p id="formStatus" class="status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container">
+        <p>© <span id="year"></span> Aleen · Built with HTML/CSS/JS.</p>
+    </div>
+</footer>
+
+</body>
+</html>
